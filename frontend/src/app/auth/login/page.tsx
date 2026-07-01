@@ -34,6 +34,28 @@ export default function LoginPage() {
     setError(null)
     
     try {
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('user_email', data.email)
+        if (!localStorage.getItem('user_name')) {
+          const namePart = data.email.split('@')[0]
+          const formattedName = namePart.split(/[._-]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
+          localStorage.setItem('user_name', formattedName || 'Enterprise User')
+        }
+        if (!localStorage.getItem('user_company')) {
+          const domain = data.email.split('@')[1]?.split('.')[0]
+          const formattedCompany = domain ? domain.charAt(0).toUpperCase() + domain.slice(1) : 'Enterprise'
+          localStorage.setItem('user_company', formattedCompany)
+        }
+      }
+
+      const isDummy = !process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL.includes('dummy')
+      if (isDummy) {
+        // Simulate network delay for UI demo when Supabase isn't configured yet
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+        router.push('/dashboard')
+        return
+      }
+
       const supabase = createClient()
       const { error } = await supabase.auth.signInWithPassword({
         email: data.email,
@@ -46,7 +68,11 @@ export default function LoginPage() {
 
       router.push('/dashboard')
     } catch (err: any) {
-      setError(err.message || 'An error occurred during login.')
+      if (err.message?.includes('Failed to fetch') || err.message?.includes('fetch')) {
+        setError('Could not connect to Auth server. Please check your .env.local configuration or Supabase instance.')
+      } else {
+        setError(err.message || 'An error occurred during login.')
+      }
     } finally {
       setLoading(false)
     }
