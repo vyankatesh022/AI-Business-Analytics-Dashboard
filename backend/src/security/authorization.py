@@ -72,6 +72,8 @@ def require_permissions(required_permissions: list[str]):
     async def permission_checker(
         context=Depends(require_account_membership)
     ):
+        if not hasattr(context, "permissions") or context is None:
+            context = get_security_context()
         user_permissions = context.permissions
         if "*" in user_permissions:
             return True

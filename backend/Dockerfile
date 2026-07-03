@@ -19,6 +19,19 @@ ENV PATH="/opt/venv/bin:$PATH"
 RUN pip install --no-cache-dir -r requirements.txt
 
 # ---
+# Tester Stage
+FROM builder AS tester
+
+# Install test and linting packages
+RUN pip install pytest-cov black ruff mypy
+
+# Set PYTHONPATH to ensure src is importable during tests
+ENV PYTHONPATH=/app
+
+# Copy application code
+COPY . .
+
+# ---
 # Runner Stage
 FROM python:3.12-slim AS runner
 

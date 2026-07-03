@@ -118,7 +118,7 @@ export const PredictionCenterDashboard: React.FC = () => {
           
           <div className="flex justify-center pt-2">
             <motion.button 
-              whileHover={{ y: -2, shadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)" }}
+              whileHover={{ y: -2, boxShadow: "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)" }}
               whileTap={{ scale: 0.98 }}
               onClick={addChart}
               className="bg-white/80 backdrop-blur-sm border border-slate-200 text-slate-600 hover:text-indigo-600 hover:border-indigo-200 font-medium text-sm rounded-full px-5 py-2.5 flex items-center gap-2 transition-colors shadow-sm"

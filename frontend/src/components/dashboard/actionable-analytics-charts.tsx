@@ -89,7 +89,7 @@ export function ActionableRevenueChart() {
             <Tooltip
               contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#f8fafc', fontSize: '12px', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.5)' }}
               itemStyle={{ color: '#f8fafc' }}
-              formatter={(val: number) => [`$${val.toLocaleString()}`, '']}
+              formatter={(val: any) => [`$${Number(val || 0).toLocaleString()}`, '']}
             />
             <Area type="monotone" dataKey="revenue" name="Actual Revenue" stroke="#6366f1" strokeWidth={3} fillOpacity={1} fill="url(#colorRevenue)" animationDuration={800} />
             <Area type="monotone" dataKey="target" name="Target SLA" stroke="#64748b" strokeWidth={2} strokeDasharray="4 4" fill="none" animationDuration={800} />
@@ -147,7 +147,7 @@ export function ActionableRetentionChart() {
             <YAxis axisLine={false} tickLine={false} tick={{fill: '#94a3b8', fontSize: 11}} unit="%" />
             <Tooltip
               contentStyle={{ backgroundColor: '#0f172a', borderColor: '#334155', borderRadius: '12px', color: '#f8fafc', fontSize: '12px', boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.5)' }}
-              formatter={(val: number) => [`${val}%`, '']}
+              formatter={(val: any) => [`${val}%`, '']}
             />
             <Bar dataKey="cohortA" name="Standard Tier" fill="#3b82f6" radius={[4, 4, 0, 0]} animationDuration={800} />
             <Bar dataKey="cohortB" name="Enterprise Tier" fill="#10b981" radius={[4, 4, 0, 0]} animationDuration={800} />

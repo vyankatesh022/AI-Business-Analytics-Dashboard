@@ -51,6 +51,7 @@ class DatabaseConnectionWrapper:
     async def rollback(self):
         await self.conn.rollback()
 
+@asynccontextmanager
 async def get_db_connection() -> AsyncGenerator[DatabaseConnectionWrapper, None]:
     """
     Yields an asynchronous connection wrapper from the pool.

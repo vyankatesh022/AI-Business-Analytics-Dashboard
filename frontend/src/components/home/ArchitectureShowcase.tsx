@@ -7,9 +7,9 @@ export function ArchitectureShowcase() {
   return (
     <section id="architecture" className="py-24 bg-white dark:bg-black relative border-t border-zinc-200 dark:border-zinc-800">
       <div className="container mx-auto px-4 md:px-6">
-        
+
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -19,7 +19,7 @@ export function ArchitectureShowcase() {
             <span>Modern Stack</span>
           </motion.div>
 
-          <motion.h2 
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -28,7 +28,7 @@ export function ArchitectureShowcase() {
             Enterprise-Grade Architecture
           </motion.h2>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -41,13 +41,13 @@ export function ArchitectureShowcase() {
 
         {/* Interactive Architecture Diagram */}
         <div className="max-w-4xl mx-auto relative">
-          
+
           <div className="absolute inset-0 bg-gradient-to-b from-blue-500/5 via-purple-500/5 to-transparent rounded-3xl -z-10 blur-xl" />
 
           <div className="flex flex-col items-center gap-6">
-            
+
             {/* Layer 1: Client */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -60,7 +60,7 @@ export function ArchitectureShowcase() {
             <ArrowDown className="text-zinc-300 dark:text-zinc-600 animate-bounce" />
 
             {/* Layer 2: Gateway */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -77,7 +77,7 @@ export function ArchitectureShowcase() {
             <ArrowDown className="text-zinc-300 dark:text-zinc-600 animate-bounce" />
 
             {/* Layer 3: Services Grid */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -85,7 +85,7 @@ export function ArchitectureShowcase() {
               className="w-full grid grid-cols-1 md:grid-cols-4 gap-4 p-4 border border-dashed border-zinc-300 dark:border-zinc-700 rounded-2xl bg-zinc-50/50 dark:bg-zinc-950/50"
             >
               <div className="col-span-full mb-2 text-center text-xs font-bold text-zinc-400 uppercase tracking-wider">FastAPI Microservices Cluster</div>
-              
+
               <div className="bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-600 p-4 rounded-xl text-center shadow-sm">
                 <Activity className="h-5 w-5 text-blue-500 mx-auto mb-2" />
                 <h4 className="font-semibold text-sm text-zinc-900 dark:text-white">Analytics Engine</h4>
@@ -107,7 +107,7 @@ export function ArchitectureShowcase() {
             <ArrowDown className="text-zinc-300 dark:text-zinc-600 animate-bounce" />
 
             {/* Layer 4: Data Layer */}
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

@@ -22,6 +22,11 @@ security = HTTPBearer(auto_error=False)
 async def get_current_user(
     credentials: Optional[HTTPAuthorizationCredentials] = Security(security),
 ):
+    if not credentials:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Not authenticated"
+        )
     # --- UI Development Bypass ---
     context = get_security_context()
     new_context = context.model_copy(update={"supabase_user_id": "00000000-0000-0000-0000-000000000000"})

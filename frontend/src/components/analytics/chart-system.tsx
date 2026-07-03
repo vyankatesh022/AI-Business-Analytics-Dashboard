@@ -157,7 +157,7 @@ export function AnalyticsFunnelChart({ title, description, data, height = 350 }:
 
 interface CohortCell {
   cohort_date: string;
-  period: int;
+  period: number;
   users: number;
   retention_rate: number;
 }

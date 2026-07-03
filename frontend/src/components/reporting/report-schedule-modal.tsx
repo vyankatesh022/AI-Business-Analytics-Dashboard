@@ -70,7 +70,7 @@ export function ReportScheduleModal({
         <div className="grid gap-4 py-4">
           <div className="grid gap-2">
             <Label htmlFor="frequency">Frequency</Label>
-            <Select value={scheduleType} onValueChange={setScheduleType}>
+            <Select value={scheduleType} onValueChange={(val) => setScheduleType(val || "WEEKLY")}>
               <SelectTrigger>
                 <SelectValue placeholder="Select frequency" />
               </SelectTrigger>

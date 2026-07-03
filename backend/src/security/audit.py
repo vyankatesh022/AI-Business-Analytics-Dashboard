@@ -9,8 +9,8 @@ logger = logging.getLogger(__name__)
 async def log_audit_event(
     action: str,
     resource: str,
-    request: Request,
-    resource_id: str = None
+    resource_id: str = None,
+    request: Request = None
 ):
     """
     Logs an audit event to the database. Does NOT store passwords, tokens, etc.

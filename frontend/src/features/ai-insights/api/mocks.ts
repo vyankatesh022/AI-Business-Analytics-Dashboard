@@ -136,7 +136,7 @@ export const mockPredictions: PredictionInsight[] = [
 export const mockAnomalies: AnomalyInsight[] = [
   {
     id: 'anom-1',
-    type: 'traffic',
+    type: 'operational',
     metric: 'API Gateway Requests',
     detectedAt: new Date(Date.now() - 3600000 * 4).toISOString(),
     expectedRange: [5000, 8000],

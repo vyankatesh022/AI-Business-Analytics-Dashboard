@@ -77,7 +77,7 @@ function WidgetEditModal({
           {card.type === 'chart' && (
             <div className="grid gap-2">
               <Label htmlFor="type">Chart Type</Label>
-              <Select value={chartType} onValueChange={setChartType}>
+              <Select value={chartType} onValueChange={(val) => setChartType(val || 'line')}>
                 <SelectTrigger>
                   <SelectValue placeholder="Select type" />
                 </SelectTrigger>
@@ -113,11 +113,11 @@ function WidgetWrapper({
       {children}
       <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity z-10">
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenuTrigger render={
             <Button variant="ghost" size="icon" className="h-8 w-8 bg-white/80 backdrop-blur shadow-sm hover:bg-white border">
               <MoreVertical className="h-4 w-4 text-zinc-600" />
             </Button>
-          </DropdownMenuTrigger>
+          } />
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={onEdit} className="cursor-pointer">
               <Pencil className="mr-2 h-4 w-4" />

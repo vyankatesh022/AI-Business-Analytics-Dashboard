@@ -97,10 +97,12 @@ export const PredictionsProvider: React.FC<{ children: React.ReactNode }> = ({ c
     } catch (err: any) {
       console.warn('Backend ML decision intelligence endpoint missing, using mock data:', err.message);
       setDecisionIntelligence({
+        tenant_id: 'tenant-1',
+        analysis_date: new Date().toISOString(),
         signals: [
           { signal_type: 'CHURN_WARNING', impact_level: 'HIGH', description: 'Enterprise customers in EU region showing 40% higher churn probability this week.', action_recommended: 'Trigger automated retention offers' },
           { signal_type: 'OPPORTUNITY', impact_level: 'MEDIUM', description: 'Demand for Premium Plan projected to spike in Q3 based on usage trends.', action_recommended: 'Increase Q3 marketing spend' },
-          { signal_type: 'ANOMALY', impact_level: 'LOW', description: 'Unusual drop in active users observed on iOS platform.', action_recommended: 'Investigate iOS app performance logs' }
+          { signal_type: 'RISK', impact_level: 'LOW', description: 'Unusual drop in active users observed on iOS platform.', action_recommended: 'Investigate iOS app performance logs' }
         ]
       });
     } finally {
